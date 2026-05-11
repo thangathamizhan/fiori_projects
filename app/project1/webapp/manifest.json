@@ -1,0 +1,197 @@
+{
+  "_version": "1.84.0",
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"    
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.23.0",
+      "toolsId": "8ad9edcf-b652-421a-863e-3062b808bb9e"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/my/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.01"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "rootView": {
+      "viewName": "sap.fe.core.rootView.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    },
+   "flexibleColumnLayout": {
+  "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+  "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+},
+    "dependencies": {
+      "minUI5Version": "1.147.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "personList",
+          "target": ["personList"]
+        },
+        {
+          "pattern": "person({key}):?query:",
+          "name": "personObjectPage",
+          "target": ["personList","personObjectPage"]
+        },
+         {
+    "pattern": "person({key})/projects({key2}):?query:",
+    "name": "projectObjectPage",
+    "target": [
+      "personList",
+      "personObjectPage",
+      "projectObjectPage"
+    ]
+  }
+      ],
+      "targets": {
+        "personList": {
+          "type": "Component",
+          "id": "personList",
+          "name": "sap.fe.templates.ListReport",
+           "controlAggregation": "beginColumnPages",
+          "options": {
+            "settings": {
+              "contextPath": "/person",
+              "variantManagement": "Page",
+              "navigation": {
+                "person": {
+                  "detail": {
+                    "route": "personObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                   
+                  }
+                }
+              },
+              "initialLoad":"Enabled"
+            }
+          }
+
+        },
+        "personObjectPage": {
+          "type": "Component",
+          "id": "personObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/person({key})",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/person",
+               "navigation": {
+    "projects": {
+      "detail": {
+        "route": "projectObjectPage"
+      }
+    }
+  }
+               
+           
+             
+            }
+          }
+        },
+        "projectObjectPage": {
+  "type": "Component",
+  "id": "projectObjectPage",
+  "name": "sap.fe.templates.ObjectPage",
+  "controlAggregation": "endColumnPages",
+  "contextPattern": "/person({key})/projects({key2})",
+  "options": {
+    "settings": {
+      "contextPath": "/person/projects"
+    }
+  }
+}
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading":true    
+    }
+  }
+}
