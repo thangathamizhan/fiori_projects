@@ -80,6 +80,10 @@ annotate service.person with @(
 
         UI.FieldGroup #personalInfo     : {
 
+
+
+
+
                 $Type: 'UI.FieldGroupType',
                 Data : [
                         {
@@ -180,24 +184,28 @@ annotate service.person with @(
                         $Type             : 'UI.DataField',
                         Label             : 'Id',
                         Value             : Id,
-                        @HTML5.CssDefaults: {width: '150px'}
+                        @HTML5.CssDefaults: {width: '150px'},
+                        ![@UI.Importance] :#Low ,
                 },
                 {
                         $Type             : 'UI.DataFieldWithUrl',
                         Value             : personName,
                         Url               : 'https://www.google.co.in/',
-                        @HTML5.CssDefaults: {width: '150px'}
+                        @HTML5.CssDefaults: {width: '150px'},
+                         ![@UI.Importance] :#Low
                 },
                 {
                         $Type             : 'UI.DataField',
                         Label             : 'department',
                         Value             : department.departmentName,
-                        @HTML5.CssDefaults: {width: '150px'}
+                        @HTML5.CssDefaults: {width: '150px'},
+                         ![@UI.Importance] :#High
                 },
                 {
                         $Type: 'UI.DataField',
                         Label: 'Completion',
-                        Value: projectCompletion
+                        Value: projectCompletion,
+                         ![@UI.Importance] :#High
                 },
 
                 {
@@ -239,27 +247,52 @@ annotate service.person with @(
 
 );
 
-annotate service.person with {
-        department @Common.ValueList: {
+// annotate service.person with {
+//         department @Common.ValueList: {
 
-                $Type         : 'Common.ValueListType',
-                CollectionPath: 'department',
-                Parameters    : [
-                        {
-                                $Type            : 'Common.ValueListParameterInOut',
-                                LocalDataProperty: department_depId,
-                                ValueListProperty: 'depId'
-                        },
-                        {
-                                $Type            : 'Common.ValueListParameterDisplayOnly',
-                                ValueListProperty: 'departmentName'
-                        }
-                ]
-        }
+
+//                 $Type         : 'Common.ValueListType',
+//                 CollectionPath: 'department',
+//                 Parameters    : [
+//                         {
+//                                 $Type            : 'Common.ValueListParameterInOut',
+//                                 LocalDataProperty: department_depId,
+//                                 ValueListProperty: 'depId'
+//                         },
+//                         {
+//                                 $Type            : 'Common.ValueListParameterDisplayOnly',
+//                                 ValueListProperty: 'departmentName'
+//                         }
+//                 ],
+
+//         }
+
+// };
+
+annotate service.person with {
+
+    department @(
+    
+        Common.ValueList : {
+            $Type         : 'Common.ValueListType',
+            CollectionPath: 'department',
+            Parameters    : [
+                {
+                    $Type            : 'Common.ValueListParameterInOut',
+                    LocalDataProperty: department_depId,
+                    ValueListProperty: 'depId'
+                },
+                {
+                    $Type            : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty: 'departmentName'
+                }
+            ]
+        },
+
+        Common.ValueListWithFixedValues : true
+    );
 
 };
-
-
 annotate service.person with {
         salary @Measures.ISOCurrency: 'INR';
 };
@@ -341,6 +374,9 @@ annotate service.person with{
 // annotate service.person with {
 //     age @Common.FieldControl : #ReadOnly;
 // };
+
+
+
 
 
 

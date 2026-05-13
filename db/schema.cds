@@ -9,7 +9,7 @@ age:Integer;
 criticality:String;
 salary:Integer;
 department:Association to Department;
-projectCompletion   : Integer;
+projectCompletion   : Integer;    
 Date_of_joining:Timestamp;
 attachment:LargeBinary @Core.MediaType:filetype
 @Core.ContentDisposition.Type : 'inline';
